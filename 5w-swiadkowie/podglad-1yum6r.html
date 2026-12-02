@@ -944,6 +944,68 @@ ul.tv-lista li::before { content: none; }
 .tv-pk-tablica.pk-koniec .tv-pk-poz.pk-lider { margin: 0 calc(-24 * var(--u)); padding-left: calc(24 * var(--u)); padding-right: calc(24 * var(--u)); background: var(--zolty); border-top-color: var(--zolty); }
 .tv-pk-tablica.pk-koniec .tv-pk-poz.pk-lider > *, .tv-pk-tablica.pk-koniec .tv-pk-poz.pk-lider small { color: var(--ciem); }
 
+/* „Zrób pułapkę” (typ_pulapki*.js, pulapki_okno.js). Wygląd A: tylko tokeny ze styl.css. TV w jednostce --u, tekst treści min. 64 px przy 1080p. */
+
+/* TV: zdjęcie zespołu całe (bez przycinania) po lewej, podpis i odpowiedzi po prawej */
+.tv-z-obrazem.pul-pytanie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tv-obraz.pul-zdj { object-fit: contain; background: var(--ciem2); }
+.pul-czeka { display: grid; place-items: center; min-height: 0; background: var(--ciem2); color: var(--jasny); font-size: calc(64 * var(--u)); }
+.tv-pyt.pul-podpis { overflow-wrap: anywhere; }
+/* odsłona: mniejsze zdjęcie i wąski krój podpisu, żeby najdłuższy podpis (120 znaków) i wyjaśnienie (160) zmieściły się przy 64 px */
+.tv-z-obrazem.pul-etap-odslona { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+.pul-etap-odslona .tv-pyt.pul-podpis { font: 700 calc(64 * var(--u))/1.05 var(--kond); }
+.pul-etap-odslona .tv-odsl { flex-wrap: nowrap; }
+.pul-etap-odslona .tv-tekst { overflow-wrap: anywhere; }
+.tv-opcje.pul-procenty li b { margin-left: auto; font-family: var(--kond); }
+
+/* telefon: wybór „podpis prawdziwy / pułapka” i lista własnych zgłoszeń */
+.pul-wybor { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.u-ekran .pul-wybor button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 8px 10px; border: 3px solid;
+  background: transparent; font: 700 24px/1 var(--kond); }
+.u-ekran .pul-wybor .op-znak { width: 28px; height: 28px; }
+.u-ekran .pul-wybor button[aria-pressed="true"] { background: currentColor; }
+.u-ekran .pul-wybor button[aria-pressed="true"] > * { color: var(--ciem); }
+.u-ekran .pul-podpis { overflow-wrap: anywhere; }
+.u-ekran .pul-naglowek { margin-top: 10px; font: 700 20px/1.1 var(--kond); }
+.pul-moje li > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.pul-moje li.pul-popraw { border-left: 4px solid var(--nie-j); }
+.pul-moje .k1-btn { justify-self: start; }
+
+/* konsola: karty zgłoszeń i pytań quizu */
+.pul-karty { display: grid; gap: 10px; max-height: 70vh; overflow: auto; }
+.pul-karty li, .pul-biezace { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 12px; padding: 10px; background: var(--ciem); border-left: 6px solid var(--ciem3); }
+.pul-karty li.w-quizie { border-left-color: var(--tak-j); }
+.pul-karty img, .pul-karty .p-zdj-czeka, .pul-biezace img { display: block; width: 160px; aspect-ratio: 4 / 3; object-fit: contain; background: var(--ciem3); }
+.pul-karty .p-zdj-czeka { display: grid; place-items: center; font-size: 14px; color: var(--jasny); }
+.pul-opis { display: grid; gap: 6px; align-content: start; min-width: 0; overflow-wrap: anywhere; font-size: 15px; }
+.pul-opis .pul-tekst { font-size: 17px; font-weight: 700; }
+.pul-znacznik { justify-self: start; padding: 2px 8px; border: 2px solid; font: 700 16px/1.2 var(--kond); }
+.pul-znacznik.op-tak, .pul-okno .op-tak { color: var(--tak-j); }
+.pul-znacznik.op-nie, .pul-okno .op-nie { color: var(--nie-j); }
+.pul-kolejka { display: grid; max-height: 40vh; overflow: auto; }
+.pul-kolejka li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ciem3); font-size: 15px; }
+.pul-kolejka li span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pul-kolejka li small { color: var(--jasny); }
+.pul-kolejka li.akt span { color: var(--zolty); font-weight: 700; }
+.pul-eksport { display: grid; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 2px solid var(--ciem3); }
+/* quiz z wcześniejszej sesji: jasne pole ostrzeżenia, więc przyciski w kolorach ostrzeżenia zamiast białych */
+.pul-stare { display: grid; gap: 8px; }
+.k1-ciemny .pul-stare .k1-btn { border-color: var(--uwaga); color: var(--uwaga); }
+.k1-ciemny .pul-stare .k1-btn.pelny { background: var(--uwaga); color: #fff; }
+
+/* konsola: okno poprawiania tekstu i dodawania pytania */
+.pul-okno { width: min(560px, 94vw); max-height: 92vh; padding: 20px; border: 2px solid #fff; background: var(--ciem2); color: #fff; overflow: auto; }
+.pul-okno[open] { display: grid; gap: 12px; }
+.pul-okno::backdrop { background: rgba(0, 0, 0, .65); }
+.pul-okno h2 { font: 700 26px/1.1 var(--kond); }
+.pul-pole { display: grid; gap: 4px; }
+.pul-pole label { font-weight: 600; }
+.pul-pole textarea { width: 100%; padding: 8px 10px; border: 2px solid #fff; border-radius: 0; background: var(--ciem); color: #fff; font: 16px/1.4 var(--tekst); }
+.pul-pole input[type="file"] { font: 15px/1.4 var(--tekst); color: #fff; }
+.pul-okno-zdj { display: block; max-width: 100%; max-height: 220px; object-fit: contain; background: var(--ciem3); }
+.pul-okno .pul-wybor button { justify-content: center; min-height: 52px; border: 3px solid; font: 700 22px/1 var(--kond); }
+.pul-okno .pul-wybor button[aria-pressed="true"] { background: currentColor; -webkit-text-fill-color: var(--ciem); }
+
 </style>
 </head>
 <body class="k1 pg">
@@ -953,7 +1015,7 @@ const ZAJECIA = zajeciaDlaZespolow({"slug":"5w-swiadkowie","tytul":{"pl":"5W w p
 ;
 const USTAWIENIA = {"adres_uczniow":"https://firmaszydlowski.github.io/zajecia-interaktywne","dropbox":""};
 ;
-const TAJNE_POLA = {"opis":"Pola kroków, których nie ma w kodzie strony ucznia (index.html) ani TV. Czyta je zbuduj.py (tajne.py) i strony (stała TAJNE_POLA, tajne.js). Ścieżka: pole, pole.podpole, lista[].pole. Opis: README.md, „Odpowiedzi poza kodem strony ucznia”.","prowadzacy":{"*":["mowisz","dla_prowadzacego","material_dluzszy","przyklady","obraz.url","obrazy[].url"],"wyscig":["obrazy[].klucz"],"wyzwanie":["kategorie[].mowisz"],"skala":["problemy[].wartosci","problemy[].opis","problemy[].wyjasnienie","problemy[].zrodla"]},"tajne":{"glos":{"poprawna":"odslona","odslona":"odslona","punkty":"odslona","dodatek":"dodatek"},"stukniecie":{"cel":"odslona","wyjasnienie":"odslona"},"macierz":{"poprawne":"odslona","wyjasnienie":"odslona"},"przerobka":{"cel":"odslona","werdykt":"odslona","wyjasnienie":"odslona","oryginal":"odslona","obraz.podpis":"odslona"},"zdjecie":{"tytul":"pokaz","tekst":"pokaz","wiersze":"pokaz","wiecej":"pokaz","zrodla":"pokaz"},"kalkulator":{"odslona":"porownanie"},"losowanie":{"lista":"pokaz","wskazowki":"pokaz"},"przydzial":{"pozycje":"pokaz"},"przerobki_zespolow":{"obrazy":"wysylanie"},"wyzwanie":{"kategorie[].opcje[].kg":"wyniki","stale[].kg":"wyniki"},"skala":{"problemy[].wyniki":"odslona","problemy[].kreska":"odslona","problemy[].tekst":"odslona"}},"fazy":{"glos":["poprawna","odslona","dodatek"],"stukniecie":["cel"],"macierz":["poprawne"]},"klucz":{"glos":["poprawna","punkty"]},"bez_sprawdzania_tekstu":["zrodlo","zrodla","maly","opis"]};
+const TAJNE_POLA = {"opis":"Pola kroków, których nie ma w kodzie strony ucznia (index.html) ani TV. Czyta je zbuduj.py (tajne.py) i strony (stała TAJNE_POLA, tajne.js). Ścieżka: pole, pole.podpole, lista[].pole. Opis: README.md, „Odpowiedzi poza kodem strony ucznia”.","prowadzacy":{"*":["mowisz","dla_prowadzacego","material_dluzszy","przyklady","obraz.url","obrazy[].url"],"wyscig":["obrazy[].klucz"],"wyzwanie":["kategorie[].mowisz"],"skala":["problemy[].wartosci","problemy[].opis","problemy[].wyjasnienie","problemy[].zrodla"]},"tajne":{"glos":{"poprawna":"odslona","odslona":"odslona","punkty":"odslona","dodatek":"dodatek"},"stukniecie":{"cel":"odslona","wyjasnienie":"odslona"},"macierz":{"poprawne":"odslona","wyjasnienie":"odslona"},"przerobka":{"cel":"odslona","werdykt":"odslona","wyjasnienie":"odslona","oryginal":"odslona","obraz.podpis":"odslona"},"zdjecie":{"tytul":"pokaz","tekst":"pokaz","wiersze":"pokaz","wiecej":"pokaz","zrodla":"pokaz"},"kalkulator":{"odslona":"porownanie"},"losowanie":{"lista":"pokaz","wskazowki":"pokaz"},"przydzial":{"pozycje":"pokaz"},"przerobki_zespolow":{"obrazy":"wysylanie"},"pulapki":{"obrazy":"wysylanie"},"wyzwanie":{"kategorie[].opcje[].kg":"wyniki","stale[].kg":"wyniki"},"skala":{"problemy[].wyniki":"odslona","problemy[].kreska":"odslona","problemy[].tekst":"odslona"}},"fazy":{"glos":["poprawna","odslona","dodatek"],"stukniecie":["cel"],"macierz":["poprawne"]},"klucz":{"glos":["poprawna","punkty"]},"bez_sprawdzania_tekstu":["zrodlo","zrodla","maly","opis"]};
 ;
 const PLIKI = {"tv":"tv-5djz4l.html","podglad":"podglad-1yum6r.html","instrukcja":"instrukcja-5cekk0.html"};
 ;
@@ -6198,6 +6260,779 @@ if (typeof SLOWNIK !== "undefined") {
     pktRazem: "total", pktRazemPkt: "total pts", pktKafle: "Team numbers under each decision.", pktBez: (kto) => `No decision, 0 pts: ${kto}.`, pktBezDecyzji: "no decision" });
 }
 if (typeof module !== "undefined") module.exports = { decyzjaZespolu, zajeciaDoKroku, tablicaPunktow, wierszePunktow, fazyPunktow, znakPunktow };
+
+;
+/* Model „Zrób pułapkę” (typ kroku pulapki), bez DOM i sieci. Testy: test_pulapki.js. Ekrany: typ_pulapki*.js, zapis pytań: pulapki_magazyn.js.
+   Zgłoszenie zespołu: zdjęcie + podpis + odpowiedź (podpis prawdziwy albo pułapka) + jednozdaniowe wyjaśnienie. Teksty idą w spisie zdjęć telefonu
+   zaszyfrowane kluczem sesji: s = szyfr({p: podpis, o: 0 | 1, w: wyjaśnienie}). Odpowiedź to numer opcji: 0 = PRAWDA, 1 = PUŁAPKA.
+   Zatwierdzone zgłoszenie staje się pytaniem quizu w konsoli prowadzącego: {id, z, f, n, podpis, prawda, wyjasnienie, reczne}.
+   Stan jawny w sesji:
+   - stan.dodatki["<krok>~pul"] = {ok: [f], popraw: [f], ile, zesp: {<zespół>: ile w quizie}, wysl: {<zespół>: ile wysłał}}: statusy zgłoszeń
+     dla telefonów, liczniki dla TV i limit zgłoszeń zespołu. Liczby pułapek tu nie ma: przy małym quizie zdradzałaby odpowiedzi;
+   - stan.dodatki["<krok>"] = {id, etap: "glos" | "wyniki" | "odslona", z, n, p, o, rozegrane: {<id>: {z, o}}}: pytanie na ekranie. p (podpis)
+     i o (odpowiedź z wyjaśnieniem, dopiero w odsłonie) są zaszyfrowane; rozegrane: autor i poprawna odpowiedź pytań już odsłoniętych (do punktów).
+   Głos telefonu (jedna odpowiedź na krok): {g: {<id pytania>: {o: 0 | 1, c: czas}}}. Zespół autorów nie głosuje.
+   Punkty: zespół +1, gdy najczęstszy głos jego telefonów jest trafny (remis: bez decyzji); autorzy +1 za każdy zespół, którego decyzja była błędna. */
+const PUL_MAKS_PODPISU = 120;
+const PUL_MAKS_WYJASNIENIA = 160;
+const PUL_NA_ZESPOL = 6;
+const PUL_ETAPY = ["glos", "wyniki", "odslona"];
+const PUL_PRAWDA = 0;
+const PUL_PULAPKA = 1;
+const WZOR_ID_PYTANIA = /^[a-z0-9]{1,12}$/;
+
+const kluczPulapek = (krokId) => `${krokId}~pul`;
+const kontekstPytania = (krokId, id) => `${krokId}|pyt|${id}`;
+const poprawnaPytania = (pytanie) => (pytanie.prawda ? PUL_PRAWDA : PUL_PULAPKA);
+const przytnij = (tekst, maks) => String(tekst ?? "").replace(/\s+/g, " ").trim().slice(0, maks);
+
+/* Treść zgłoszenia do zaszyfrowania w spisie telefonu. */
+function trescZgloszenia({ podpis, prawda, wyjasnienie }) {
+  return { p: przytnij(podpis, PUL_MAKS_PODPISU), o: prawda ? PUL_PRAWDA : PUL_PULAPKA, w: przytnij(wyjasnienie, PUL_MAKS_WYJASNIENIA) };
+}
+
+/* Odszyfrowana treść zgłoszenia: {podpis, prawda, wyjasnienie} albo null, gdy czegoś brakuje (takie zgłoszenie nie da się zatwierdzić). */
+function zgloszenieZTresci(tresc) {
+  if (!tresc || typeof tresc !== "object" || ![PUL_PRAWDA, PUL_PULAPKA].includes(tresc.o)) return null;
+  const podpis = przytnij(tresc.p, PUL_MAKS_PODPISU);
+  const wyjasnienie = przytnij(tresc.w, PUL_MAKS_WYJASNIENIA);
+  return podpis && wyjasnienie ? { podpis, prawda: tresc.o === PUL_PRAWDA, wyjasnienie } : null;
+}
+
+const kompletneZgloszenie = (z) => Boolean(z && przytnij(z.podpis, PUL_MAKS_PODPISU) && przytnij(z.wyjasnienie, PUL_MAKS_WYJASNIENIA) && typeof z.prawda === "boolean");
+
+/* Jawny stan zgłoszeń, który konsola wysyła po każdej zmianie (pytania: lista pytań w konsoli, popraw: id zdjęć odesłanych do poprawy,
+   wyslane: {zespół: liczba zgłoszeń bez odesłanych}, z wyslaneZespolow). */
+function jawnyStanZgloszen(pytania, popraw = [], wyslane = {}) {
+  const zesp = {};
+  for (const p of pytania) if (p.z > 0) zesp[p.z] = (zesp[p.z] || 0) + 1;
+  const ok = pytania.map((p) => p.f).filter(Boolean);
+  const wysl = Object.fromEntries(Object.keys(wyslane).sort().map((z) => [z, wyslane[z]]));
+  return { ok, popraw: [...new Set(popraw)].filter((f) => !ok.includes(f)), ile: pytania.length, zesp, wysl };
+}
+
+/* Stan zgłoszeń ze stanu sesji, odporny na śmieci: {ok: Set, popraw: Set, ile, zesp, wysl}. */
+function stanZgloszen(stan, krokId) {
+  const d = ((stan && stan.dodatki) || {})[kluczPulapek(krokId)] || {};
+  const zbior = (lista) => new Set(Array.isArray(lista) ? lista.filter((f) => typeof f === "string" && WZOR_ID_PYTANIA.test(f)) : []);
+  const liczba = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
+  const naZespol = (mapa) => Object.fromEntries(Object.entries(mapa && typeof mapa === "object" ? mapa : {}).filter(([z]) => /^\d{1,2}$/.test(z))
+    .map(([z, ile]) => [Number(z), liczba(ile)]));
+  return { ok: zbior(d.ok), popraw: zbior(d.popraw), ile: liczba(d.ile), zesp: naZespol(d.zesp), wysl: naZespol(d.wysl) };
+}
+
+/* Status zgłoszenia telefonu: „ok” (w quizie), „popraw” (prowadzący odesłał) albo „czeka”. */
+function statusZgloszenia(f, zgloszenia) {
+  if (zgloszenia.ok.has(f)) return "ok";
+  return zgloszenia.popraw.has(f) ? "popraw" : "czeka";
+}
+
+/* Pytanie na ekranie ze stanu sesji: {id, etap, z, n, p, o, rozegrane, zamkniete}; id null, gdy prowadzący nic jeszcze nie pokazał. */
+function stanGry(stan, krokId) {
+  const d = ((stan && stan.dodatki) || {})[krokId] || {};
+  const id = typeof d.id === "string" && WZOR_ID_PYTANIA.test(d.id) ? d.id : null;
+  const rozegrane = {};
+  for (const [klucz, r] of Object.entries(d.rozegrane && typeof d.rozegrane === "object" ? d.rozegrane : {})) {
+    if (WZOR_ID_PYTANIA.test(klucz) && r && [PUL_PRAWDA, PUL_PULAPKA].includes(r.o)) rozegrane[klucz] = { z: Number.isInteger(r.z) ? r.z : 0, o: r.o };
+  }
+  const etap = PUL_ETAPY.includes(d.etap) ? d.etap : "glos";
+  return { id, etap: id ? etap : null, z: Number.isInteger(d.z) ? d.z : 0, n: Number.isInteger(d.n) ? d.n : 0,
+    p: typeof d.p === "string" ? d.p : null, o: typeof d.o === "string" ? d.o : null, rozegrane,
+    zamkniete: Boolean(id) && (etap !== "glos" || Boolean(rozegrane[id])) };
+}
+
+/* Co zrobi główny przycisk konsoli przy pytaniu: „wyniki”, „odslona” albo „nastepne”. Pytanie już odsłonięte nie wraca do głosowania. */
+function nastepnyRuch(gra) {
+  if (!gra.id) return "nastepne";
+  if (gra.etap === "odslona") return "nastepne";
+  return gra.etap === "wyniki" ? "odslona" : "wyniki";
+}
+
+/* Głosy na pytanie bez zespołu autorów: [{z, o}]. */
+function glosyPytania(lista, id, autor = 0) {
+  return lista.map((d) => ({ z: d.z, glos: d.g && typeof d.g === "object" ? d.g[id] : null }))
+    .filter((d) => d.glos && [PUL_PRAWDA, PUL_PULAPKA].includes(d.glos.o) && !(autor > 0 && d.z === autor))
+    .map((d) => ({ z: d.z, o: d.glos.o }));
+}
+
+/* Wynik głosowania w kształcie wynikGlosu (wyniki.js): liczby i procenty dla [PRAWDA, PUŁAPKA]. poprawna: numer opcji albo null przed odsłoną. */
+function wynikPytania(lista, id, autor = 0, poprawna = null) {
+  const glosy = glosyPytania(lista, id, autor);
+  const liczby = [PUL_PRAWDA, PUL_PULAPKA].map((o) => glosy.filter((g) => g.o === o).length);
+  const proc = procenty(liczby);
+  return { liczby, procenty: proc, razem: glosy.length, procentTrafnych: poprawna === null || !glosy.length ? null : proc[poprawna] };
+}
+
+/* Decyzja każdego zespołu 1…n poza autorami: najczęstszy głos jego telefonów, null przy remisie albo bez głosu. */
+function decyzjeZespolow(lista, id, autor, n) {
+  const glosy = glosyPytania(lista, id, autor);
+  const wynik = {};
+  for (let z = 1; z <= n; z++) {
+    if (z === autor) continue;
+    const prawda = glosy.filter((g) => g.z === z && g.o === PUL_PRAWDA).length;
+    const pulapka = glosy.filter((g) => g.z === z && g.o === PUL_PULAPKA).length;
+    wynik[z] = prawda === pulapka ? null : prawda > pulapka ? PUL_PRAWDA : PUL_PULAPKA;
+  }
+  return wynik;
+}
+
+/* Punkty zespołów 1…n za pytania odsłonięte (rozegrane: {id: {z: autor, o: poprawna}}). Ranking jak rankingZespolow: remis = to samo miejsce. */
+function punktyPulapek(lista, rozegrane, n) {
+  const punkty = Array.from({ length: n }, (_, i) => ({ zespol: i + 1, punkty: 0, trafne: 0, zmylone: 0 }));
+  for (const [id, r] of Object.entries(rozegrane)) {
+    for (const [z, decyzja] of Object.entries(decyzjeZespolow(lista, id, r.z, n))) {
+      if (decyzja === null) continue;
+      if (decyzja === r.o) punkty[z - 1].trafne += 1;
+      else if (r.z >= 1 && r.z <= n) punkty[r.z - 1].zmylone += 1;
+    }
+  }
+  for (const p of punkty) p.punkty = p.trafne + p.zmylone;
+  const posortowane = punkty.sort((a, b) => b.punkty - a.punkty || a.zespol - b.zespol);
+  return posortowane.map((p) => ({ ...p, miejsce: posortowane.findIndex((x) => x.punkty === p.punkty) + 1 }));
+}
+
+/* Zgłoszenia zespołów ze spisów telefonów: [{z, f, n, s}] w kolejności wysłania, bez powtórek, tylko zespoły 1…liczba. */
+function zgloszeniaZeSpisow(spisy, liczba) {
+  const widziane = new Set();
+  return spisy.flatMap((s) => s.zd.map((x) => ({ z: s.z, f: x.f, n: x.n, s: typeof x.s === "string" ? x.s : null })))
+    .filter((x) => x.z >= 1 && x.z <= liczba && !widziane.has(x.f) && widziane.add(x.f));
+}
+
+/* Ile zgłoszeń wysłał każdy zespół (bez odesłanych do poprawy): {zespół: liczba}. */
+function wyslaneZespolow(zgloszenia, popraw) {
+  const wynik = {};
+  for (const x of zgloszenia) if (!popraw.has(x.f)) wynik[x.z] = (wynik[x.z] || 0) + 1;
+  return wynik;
+}
+
+if (typeof module !== "undefined") {
+  module.exports = { PUL_MAKS_PODPISU, PUL_MAKS_WYJASNIENIA, PUL_NA_ZESPOL, PUL_PRAWDA, PUL_PULAPKA, kluczPulapek, kontekstPytania, poprawnaPytania,
+    trescZgloszenia, zgloszenieZTresci, kompletneZgloszenie, jawnyStanZgloszen, stanZgloszen, statusZgloszenia, stanGry, nastepnyRuch, glosyPytania,
+    wynikPytania, decyzjeZespolow, punktyPulapek, zgloszeniaZeSpisow, wyslaneZespolow };
+}
+
+;
+/* Teksty interfejsu typu „pulapki” (TV, telefon, konsola prowadzącego, okna) w obu językach. Klucze muszą być te same w PL i EN (test_pulapki.js). */
+
+/* Polska odmiana po liczbie: 1 pytanie, 2 pytania, 5 pytań, 22 pytania. */
+function odmianaPl(n, jedno, kilka, wiele) {
+  if (n === 1) return jedno;
+  const jednosci = n % 10;
+  const dziesiatki = n % 100;
+  return jednosci >= 2 && jednosci <= 4 && !(dziesiatki >= 12 && dziesiatki <= 14) ? kilka : wiele;
+}
+
+const pytanPl = (n) => `${n} ${odmianaPl(n, "pytanie", "pytania", "pytań")}`;
+const pulapekPl = (n) => `${n} ${odmianaPl(n, "pułapka", "pułapki", "pułapek")}`;
+const mnogaEn = (n, slowo) => `${n} ${slowo}${n === 1 ? "" : "s"}`;
+
+if (typeof SLOWNIK !== "undefined") {
+  Object.assign(SLOWNIK.pl, { typ_pulapki: "Zrób pułapkę", pulPrawda: "PRAWDA", pulPulapka: "PUŁAPKA", pulCytat: (s) => `„${s}”`,
+    pulTvWysylanie: "Zespoły wysyłają zdjęcia z podpisami", pulTvLegenda: "Przy zespole: wysłane / w quizie",
+    pulWQuizie: (n) => `W quizie: ${pytanPl(n)}`, pulWQuizieZPulapkami: (n, m) => `W quizie: ${pytanPl(n)}, w tym ${pulapekPl(m)}`,
+    pulTvPytanie: "Prawda czy pułapka? Głosujcie na telefonach.", pulAutorzy: (x) => `Autorzy: ${x}`, pulTvZaChwile: "Za chwilę pierwsze pytanie",
+    pulZdjecie: "Zdjęcie do pytania", pulRanking: "Wyniki zespołów", pulBrakPytan: "W quizie nie ma jeszcze pytań.",
+    pulWybierzZdjecie: "Wybierz zdjęcie", pulPodpis: "Podpis do zdjęcia", pulTenPodpis: "Ten podpis jest:", pulPodpisPrawdziwy: "PRAWDZIWY", pulPodpisPulapka: "PUŁAPKĄ",
+    pulCoNieprawda: "Co w podpisie jest nieprawdą i po czym to poznać? (jedno zdanie)", pulSkadPrawda: "Skąd wiadomo, że to prawda? (jedno zdanie)",
+    pulZasada: "Wasze zdjęcie z wyjazdu. Na zdjęciu rzeczy, miejsca i napisy. Bez ludzi.",
+    pulKomplet: (n) => `Wasz zespół wysłał komplet zgłoszeń (${n}).`, pulZostalo: (n) => `Możecie wysłać jeszcze: ${n}.`, pulWyslaneNaglowek: "Wasze zgłoszenia",
+    pulStatusCzeka: "wysłane, czeka na prowadzącego", pulStatusOk: "w quizie ✓", pulStatusPopraw: "do poprawy: poprawcie i wyślijcie jeszcze raz", pulPopraw: "Popraw",
+    pulPrywatnosc: "Telefon zmniejsza zdjęcie i usuwa dane o miejscu. Zdjęcie i teksty są zaszyfrowane. Najpierw widzi je prowadzący. Nic nie zostaje na serwerze.",
+    pulTelZaChwile: "Za chwilę pierwsze pytanie", pulPatrzNaEkran: "Zdjęcie jest na dużym ekranie.", pulGlosuj: "Stuknij odpowiedź. Głosu nie da się zmienić.",
+    pulWaszeNaEkranie: "To pytanie waszego zespołu. Tym razem nie głosujecie.", pulWaszePytanie: "To było pytanie waszego zespołu.",
+    pulTrafiles: "Dobrze!", pulNieTrafiles: "Tym razem nie.", pulPoCzymPoznac: "Wyjaśnienie autorów",
+    pulKonsolaOpis: "Zgłoszenia czekają tutaj. Do quizu i na TV trafia tylko to, co zatwierdzisz. Sprawdź, czy na zdjęciu nie ma ludzi.",
+    pulCzekaja: (n) => `Czekają na decyzję: ${n}`, pulNicNieCzeka: "Żadne zgłoszenie nie czeka.", pulZatwierdz: "Zatwierdź", pulPoprawTekst: "Popraw tekst",
+    pulZatwierdzPoprawione: "Zatwierdź poprawione", pulZapisz: "Zapisz", pulAnuluj: "Anuluj", pulNiepelne: "Zgłoszenie jest niepełne. Odeślij je do poprawy.",
+    pulOdeslane: (n) => `Odesłane do poprawy: ${n}.`, pulCofnijOdeslanie: (x) => `Przywróć: ${x}`, pulDodaneRecznie: "Dodane przez prowadzącego",
+    pulDodajRecznie: "Dodaj pytanie ręcznie", pulDodajDoQuizu: "Dodaj do quizu", pulUsunZQuizu: "Usuń z quizu",
+    pulUsunPytanie: "Usunąć to pytanie z quizu? Zgłoszenie z telefonu wróci do zespołu jako „do poprawy”.", pulZdjeciePytania: (n) => `Zdjęcie do pytania ${n}`,
+    pulPierwsze: "Pokaż pierwsze pytanie", pulNastepne: "Następne pytanie", pulPokazWyniki: "Pokaż wyniki", pulOdslon: "Odsłoń odpowiedź", pulPoprzednie: "Poprzednie",
+    pulPomin: "Pomiń", pulBezPytania: "Nic nie jest na TV", pulPytanieZ: (i, n) => `Pytanie ${i} z ${n}`, pulRozegrane: "odsłonięte", pulNaTv: "Na TV",
+    pulPunktySklad: (a, b) => `trafne ${a}, zmyleni ${b}`, pulQuizNaglowek: "Quiz do pobrania",
+    pulQuizOpis: (n, m) => `${pytanPl(n)}, w tym ${pulapekPl(m)}. Pliki powstają na tym urządzeniu, zdjęcia są w środku.`,
+    pulWczytuje: "Wczytuję quiz zapisany na tym urządzeniu…",
+    pulStareOpis: (n) => `Na tym urządzeniu jest quiz z wcześniejszej sesji: ${pytanPl(n)}. Dołącz je tylko wtedy, gdy to ta sama grupa. Do tego czasu nie trafią na TV ani do pliku quizu.`,
+    pulStareDolacz: "Dołącz do tego quizu", pulStareUsun: "Usuń je z urządzenia",
+    pulStareUsunPytanie: (n) => `Usunąć z tego urządzenia quiz z wcześniejszej sesji (${pytanPl(n)})? Tego nie da się cofnąć.`,
+    pulBezPamieci: "Ta przeglądarka nie pozwala zapisać pytań. Pobierz quiz, zanim zamkniesz albo odświeżysz konsolę.",
+    pulPobierzQuiz: "Pobierz quiz (HTML)", pulPobierzDruk: "Pobierz wersję do druku", pulUsunQuiz: "Usuń quiz z tego urządzenia",
+    pulUsunQuizPytanie: (n) => `Usunąć z tego urządzenia wszystkie pytania (${n})? Tego nie da się cofnąć.`, pulBladZapisu: "Nie udało się. Spróbuj jeszcze raz.",
+    pulOknoZdjecie: "Zdjęcie z dysku (rzeczy, miejsca, napisy, bez ludzi)", pulOknoBrak: "Uzupełnij wszystkie pola.", pulWyjasnienie: "Wyjaśnienie (jedno zdanie)",
+    pulOknoOdpowiedz: "Podpis jest:" });
+  Object.assign(SLOWNIK.en, { typ_pulapki: "Make a trap", pulPrawda: "TRUE", pulPulapka: "TRAP", pulCytat: (s) => `“${s}”`,
+    pulTvWysylanie: "Teams are sending photos with captions", pulTvLegenda: "Next to each team: sent / in the quiz",
+    pulWQuizie: (n) => `In the quiz: ${mnogaEn(n, "question")}`, pulWQuizieZPulapkami: (n, m) => `In the quiz: ${mnogaEn(n, "question")}, ${mnogaEn(m, "trap")} among them`,
+    pulTvPytanie: "True or trap? Vote on your phones.", pulAutorzy: (x) => `By: ${x}`, pulTvZaChwile: "The first question is coming",
+    pulZdjecie: "Photo for the question", pulRanking: "Team scores", pulBrakPytan: "There are no questions in the quiz yet.",
+    pulWybierzZdjecie: "Choose a photo", pulPodpis: "Caption for the photo", pulTenPodpis: "This caption is:", pulPodpisPrawdziwy: "TRUE", pulPodpisPulapka: "A TRAP",
+    pulCoNieprawda: "What is false in the caption, and how can you tell? (one sentence)", pulSkadPrawda: "How do we know it is true? (one sentence)",
+    pulZasada: "Your own photo from the trip. Things, places and signs in the photo. No people.",
+    pulKomplet: (n) => `Your team has sent all its entries (${n}).`, pulZostalo: (n) => `You can still send: ${n}.`, pulWyslaneNaglowek: "Your entries",
+    pulStatusCzeka: "sent, waiting for the teacher", pulStatusOk: "in the quiz ✓", pulStatusPopraw: "needs fixing: fix it and send it again", pulPopraw: "Fix",
+    pulPrywatnosc: "The phone makes the photo smaller and removes location data. The photo and the texts are encrypted. The teacher sees them first. Nothing stays on the server.",
+    pulTelZaChwile: "The first question is coming", pulPatrzNaEkran: "The photo is on the big screen.", pulGlosuj: "Tap your answer. You cannot change your vote.",
+    pulWaszeNaEkranie: "This is your team's question. You do not vote this time.", pulWaszePytanie: "This was your team's question.",
+    pulTrafiles: "Correct!", pulNieTrafiles: "Not this time.", pulPoCzymPoznac: "The authors explain",
+    pulKonsolaOpis: "Entries wait here. Only what you approve goes into the quiz and to the TV. Check that there are no people in the photo.",
+    pulCzekaja: (n) => `Waiting for your decision: ${n}`, pulNicNieCzeka: "No entry is waiting.", pulZatwierdz: "Approve", pulPoprawTekst: "Edit text",
+    pulZatwierdzPoprawione: "Approve the edited entry", pulZapisz: "Save", pulAnuluj: "Cancel", pulNiepelne: "This entry is incomplete. Send it back for fixing.",
+    pulOdeslane: (n) => `Sent back for fixing: ${n}.`, pulCofnijOdeslanie: (x) => `Bring back: ${x}`, pulDodaneRecznie: "Added by the teacher",
+    pulDodajRecznie: "Add a question by hand", pulDodajDoQuizu: "Add to the quiz", pulUsunZQuizu: "Remove from the quiz",
+    pulUsunPytanie: "Remove this question from the quiz? The entry from the phone goes back to the team as “needs fixing”.", pulZdjeciePytania: (n) => `Photo for question ${n}`,
+    pulPierwsze: "Show the first question", pulNastepne: "Next question", pulPokazWyniki: "Show results", pulOdslon: "Reveal the answer", pulPoprzednie: "Previous",
+    pulPomin: "Skip", pulBezPytania: "Nothing is on the TV", pulPytanieZ: (i, n) => `Question ${i} of ${n}`, pulRozegrane: "revealed", pulNaTv: "On the TV",
+    pulPunktySklad: (a, b) => `correct ${a}, fooled ${b}`, pulQuizNaglowek: "Quiz to download",
+    pulQuizOpis: (n, m) => `${mnogaEn(n, "question")}, ${mnogaEn(m, "trap")} among them. The files are made on this device, with the photos inside.`,
+    pulWczytuje: "Loading the quiz saved on this device…",
+    pulStareOpis: (n) => `This device has a quiz from an earlier session: ${mnogaEn(n, "question")}. Add them only if this is the same group. Until then they do not go to the TV or into the quiz file.`,
+    pulStareDolacz: "Add to this quiz", pulStareUsun: "Delete them from the device",
+    pulStareUsunPytanie: (n) => `Delete the quiz from an earlier session (${mnogaEn(n, "question")}) from this device? This cannot be undone.`,
+    pulBezPamieci: "This browser does not let the console save questions. Download the quiz before you close or reload the console.",
+    pulPobierzQuiz: "Download the quiz (HTML)", pulPobierzDruk: "Download the print version", pulUsunQuiz: "Delete the quiz from this device",
+    pulUsunQuizPytanie: (n) => `Delete all questions (${n}) from this device? This cannot be undone.`, pulBladZapisu: "That did not work. Try again.",
+    pulOknoZdjecie: "Photo from the disk (things, places, signs, no people)", pulOknoBrak: "Fill in all the fields.", pulWyjasnienie: "Explanation (one sentence)",
+    pulOknoOdpowiedz: "The caption is:" });
+}
+if (typeof module !== "undefined") module.exports = { odmianaPl };
+
+;
+/* Typ kroku „pulapki” („Zrób pułapkę”, wymaga zespołów): zespoły robią pytania quizu z własnych zdjęć. Model i stan: pulapki_model.js.
+   Fazy:
+   - wysylanie: telefon zespołu wysyła zdjęcie, podpis, odpowiedź (podpis prawdziwy albo pułapka) i wyjaśnienie (typ_pulapki_telefon.js;
+     zdjęcie i teksty szyfrowane kluczem z kodu QR, zdjecia_lacze.js). Prowadzący zatwierdza zgłoszenie w konsoli (typ_pulapki_konsola.js):
+     dopiero wtedy staje się ono pytaniem quizu (pulapki_magazyn.js). TV pokazuje same liczniki, bez zdjęć i podpisów.
+   - glosowanie: prowadzący pokazuje pytanie po pytaniu. Zdjęcie na TV wysyła konsola (szyfrowane, kawałkami), podpis idzie w stanie sesji zaszyfrowany.
+     Etapy pytania: głosowanie (telefony, bez zespołu autorów), wyniki (procenty), odsłona (poprawna odpowiedź i wyjaśnienie autorów).
+   - wyniki: ranking zespołów i liczba pytań w quizie.
+   Pola kroku: pytanie (nagłówek formularza na telefonie), quiz {tytul} (tytuł pliku quizu), na_zespol (limit zgłoszeń telefonu, domyślnie 6),
+   obrazy (przykładowe pytania do ?test i podglądu: plik, opis, z, tekst = podpis, prawda, wyjasnienie; podpis = autor zdjęcia). */
+
+const naZespolPulapek = (krok) => krok.na_zespol || PUL_NA_ZESPOL;
+
+/* Opcje w kształcie kroku „glos”, żeby odsłona wyglądała jak w innych zajęciach (opcjeOdslony, znakOpcji). */
+const opcjePulapek = (poprawna = null) => ({ opcje: [{ tekst: t("pulPrawda"), styl: "tak" }, { tekst: t("pulPulapka"), styl: "nie" }],
+  ...(poprawna === null ? {} : { poprawna }) });
+
+/* Przykładowe pytania z pola obrazy (próba w kartach i podgląd), id p1, p2… */
+function przykladowePytania(krok) {
+  return (krok.obrazy || []).map((o, i) => ({ id: `p${i + 1}`, z: o.z || 0, n: 0, podpis: tx(o.tekst), prawda: Boolean(o.prawda), wyjasnienie: tx(o.wyjasnienie),
+    url: o.plik, przyklad: true }));
+}
+
+/* Pytania quizu na tym urządzeniu: konsola ma je w pamięci (PUL, pulapki_magazyn.js); w próbie i podglądzie bez własnych pytań przykłady. */
+function pytaniaKroku(krok) {
+  const zKonsoli = typeof PUL !== "undefined" ? PUL.pytania : [];
+  if (zKonsoli.length || !trybPrzykladow()) return zKonsoli;
+  return przykladowePytania(krok);
+}
+
+/* Pytanie pokazywane teraz (TV, telefon): {podpis, prawda, wyjasnienie, url, z}; prawda i wyjaśnienie dopiero w odsłonie.
+   null = nie ma czego pokazać; {brakKlucza} = to urządzenie nie odszyfruje podpisu ani zdjęcia. */
+function pytanieNaEkranie(krok, gra) {
+  if (!gra.id) return null;
+  const odslona = gra.etap === "odslona";
+  const przyklad = przykladowePytania(krok).find((p) => p.id === gra.id);
+  if (przyklad) return { ...przyklad, prawda: odslona ? przyklad.prawda : null, wyjasnienie: odslona ? przyklad.wyjasnienie : "" };
+  if (!laczeZdjec() || typeof odszyfrowanyOpis !== "function") return null;
+  if (przeszkodaZdjec()) return { brakKlucza: true };
+  const kontekst = kontekstPytania(krok.id, gra.id);
+  const p = odszyfrowanyOpis(gra.p, kontekst);
+  const o = odslona ? odszyfrowanyOpis(gra.o, kontekst) : null;
+  /* Zdjęcie: konsola ma własne w pamięci, TV odbiera je z łącza. Telefon go nie pokazuje i nie może o nie prosić (prośby wszystkich telefonów
+     zalałyby łącze, a telefon i tak nie subskrybuje kawałków). */
+  const wlasne = typeof PUL !== "undefined" ? PUL.pytania.find((x) => x.id === gra.id) : null;
+  const zLacza = ZDJ.rola === "tv" ? zdjecieOdebrane(krok.id, gra.id, gra.n, 0).url : null;
+  return { id: gra.id, z: gra.z, podpis: p ? String(p.p || "") : p === undefined ? "…" : "", prawda: o ? o.o === PUL_PRAWDA : null,
+    wyjasnienie: o ? String(o.w || "") : "", url: wlasne ? wlasne.url : zLacza };
+}
+
+/* Liczniki dla TV: wysłane zgłoszenia zespołów (ze spisów telefonów) i pytania w quizie (ze stanu sesji; w podglądzie z przykładów). */
+function licznikiPulapek(krok, stan, odp, n) {
+  const zg = stanZgloszen(stan, krok.id);
+  if (typeof sesja === "undefined") {
+    const przyklady = przykladowePytania(krok);
+    const zesp = jawnyStanZgloszen(przyklady).zesp;
+    return { wyslane: zesp, zesp, ile: przyklady.length };
+  }
+  const wyslane = laczeZdjec() ? wyslaneZespolow(zgloszeniaZeSpisow(spisyKroku(odp, krok.id), n), zg.popraw) : {};
+  return { wyslane, zesp: zg.zesp, ile: zg.ile };
+}
+
+/* --- TV --- */
+
+function tvWysylaniaPulapek(k) {
+  const n = liczbaZespolow(k.zajecia);
+  const l = licznikiPulapek(k.krok, k.stan, k.odp, n);
+  const wiersze = el("ol", { className: `tv-zdj-zespolow${n > 6 ? " dwie" : ""}` }, ...Array.from({ length: n }, (_, i) => el("li", {},
+    el("span", { textContent: nazwaZespolu(k.zajecia, i + 1) }), el("b", { className: "num", textContent: `${l.wyslane[i + 1] || 0} / ${l.zesp[i + 1] || 0}` }))));
+  wiersze.style.setProperty("--wiersze", String(Math.ceil(n / 2)));
+  return tvRama(k, prawaZegar(k), el("div", { className: "tv-kolumna" }, el("h1", { className: "tv-pyt maly", textContent: t("pulTvWysylanie") }), wiersze),
+    el("footer", { className: "tv-d" }, el("span", { className: "tv-zrodlo", textContent: t("pulTvLegenda") }), el("span", { className: "num", textContent: t("pulWQuizie", l.ile) })));
+}
+
+function opcjeZProcentami(pseudo, w) {
+  return el("ol", { className: "tv-opcje pul-procenty" }, ...pseudo.opcje.map((o, i) => el("li", { className: klasaOpcji(o) },
+    znakOpcji(o, i), el("span", { textContent: tx(o.tekst) }), el("b", { className: "num", textContent: `${w.procenty[i]}%` }))));
+}
+
+function trescPytaniaTv(k, gra, pyt) {
+  const poprawna = pyt.prawda === null ? null : pyt.prawda ? PUL_PRAWDA : PUL_PULAPKA;
+  const w = wynikPytania(odpowiedziKroku(k.odp, k.krok.id), gra.id, gra.z, poprawna);
+  const pseudo = opcjePulapek(poprawna);
+  const podpis = el("h1", { className: `tv-pyt${gra.etap === "glos" ? "" : " maly"} pul-podpis`, textContent: t("pulCytat", pyt.podpis) });
+  const glosy = el("span", { className: "num", textContent: t("glosy", w.razem) });
+  if (gra.etap === "glos") {
+    const opcje = el("ol", { className: "tv-opcje" }, ...pseudo.opcje.map((o, i) => el("li", { className: klasaOpcji(o) }, znakOpcji(o, i), el("span", { textContent: tx(o.tekst) }))));
+    return { kolumna: [podpis, opcje], dol: [el("span", { textContent: t("pulTvPytanie") }), glosy] };
+  }
+  if (gra.etap === "wyniki" || poprawna === null) return { kolumna: [podpis, opcjeZProcentami(pseudo, w)], dol: [glosy] };
+  const autor = gra.z > 0 ? el("span", { textContent: t("pulAutorzy", nazwaZespolu(k.zajecia, gra.z)) }) : null;
+  return { kolumna: [podpis, opcjeOdslony(pseudo, "tv-odsl"), el("p", { className: "tv-tekst", textContent: pyt.wyjasnienie })],
+    dol: [autor, w.procentTrafnych === null ? null : el("span", { className: "num", textContent: t("trafnie", w.procentTrafnych) })] };
+}
+
+function tvPytaniaPulapki(k) {
+  const gra = stanGry(k.stan, k.krok.id);
+  const pyt = pytanieNaEkranie(k.krok, gra);
+  if (!pyt) return tvRama(k, null, el("h1", { className: "tv-pyt", textContent: t("pulTvZaChwile") }));
+  if (pyt.brakKlucza) return tvRama(k, null, el("p", { className: "tv-tekst", textContent: t("zdjTvBrakKlucza") }));
+  const zdjecie = pyt.url ? el("img", { className: "tv-obraz pul-zdj", src: pyt.url, alt: t("pulZdjecie") })
+    : el("p", { className: "pul-czeka", textContent: t("przWDrodze") });
+  const { kolumna, dol } = trescPytaniaTv(k, gra, pyt);
+  return tvRama(k, null, el("div", { className: `tv-z-obrazem pul-pytanie pul-etap-${gra.etap}` }, zdjecie, el("div", { className: "tv-kolumna" }, ...kolumna)),
+    el("footer", { className: "tv-d" }, ...dol));
+}
+
+function tvWynikowPulapek(k) {
+  const n = liczbaZespolow(k.zajecia);
+  const gra = stanGry(k.stan, k.krok.id);
+  const l = licznikiPulapek(k.krok, k.stan, k.odp, n);
+  const wiersze = punktyPulapek(odpowiedziKroku(k.odp, k.krok.id), gra.rozegrane, n).map((p) => el("li", {},
+    el("b", { className: "num", textContent: `${p.miejsce}.` }), el("span", { textContent: nazwaZespolu(k.zajecia, p.zespol) }),
+    el("b", { className: "num", textContent: t("pkt", p.punkty) })));
+  const ranking = el("ol", { className: `tv-ranking${wiersze.length > 6 ? " dwie" : ""}` }, ...wiersze);
+  ranking.style.setProperty("--wiersze", String(Math.ceil(wiersze.length / 2)));
+  return tvRama(k, null, el("h1", { className: "tv-tytul", textContent: t("pulRanking") }), ranking,
+    el("footer", { className: "tv-d" }, el("span", { className: "num", textContent: t("pulWQuizie", l.ile) })));
+}
+
+function tvPulapki(k) {
+  if (k.faza === "wysylanie") return tvWysylaniaPulapek(k);
+  return k.faza === "wyniki" ? tvWynikowPulapek(k) : tvPytaniaPulapki(k);
+}
+
+/* --- symulacja, podgląd, plik wyników --- */
+
+/* Symulowany telefon: głos na każde pytanie quizu, trafny częściej niż losowo. */
+function symulujPulapki(krok, los) {
+  const g = {};
+  for (const p of pytaniaKroku(krok)) g[p.id] = { o: los() < 0.6 ? poprawnaPytania(p) : Math.floor(los() * 2), c: 1 };
+  return { g };
+}
+
+/* Podgląd: pierwsza przykładowa pułapka w odsłonie. */
+function podgladPulapek(krok) {
+  const przyklady = przykladowePytania(krok);
+  const p = przyklady.find((x) => !x.prawda) || przyklady[0];
+  return p ? { id: p.id, etap: "odslona", z: p.z, rozegrane: Object.fromEntries(przyklady.map((x) => [x.id, { z: x.z, o: poprawnaPytania(x) }])) } : {};
+}
+
+function blokiPulapek(krok, lista, zajecia, stan) {
+  const pytania = pytaniaKroku(krok);
+  if (!pytania.length) return [{ typ: "p", tekst: t("pulBrakPytan") }];
+  const gra = stanGry(stan, krok.id);
+  const wiersze = pytania.map((p, i) => ({ typ: "p", tekst: `${i + 1}. ${t("pulCytat", p.podpis)} ${t(p.prawda ? "pulPrawda" : "pulPulapka")}. ${p.wyjasnienie}`
+    + (p.z > 0 ? ` (${nazwaZespolu(zajecia, p.z)})` : "") }));
+  const ranking = Object.keys(gra.rozegrane).length ? punktyPulapek(lista, gra.rozegrane, liczbaZespolow(zajecia))
+    .map((r) => ({ typ: "w", lewy: `${r.miejsce}. ${nazwaZespolu(zajecia, r.zespol)}`, prawy: t("pkt", r.punkty) })) : [];
+  return [...wiersze, ...ranking];
+}
+
+if (typeof TYPY_DODATKOWE !== "undefined") {
+  TYPY_DODATKOWE.pulapki = { fazy: () => ["wysylanie", "glosowanie", "wyniki"], tv: tvPulapki, uczen: (u) => uPulapki(u),
+    prowadzacy: (p, krok, lista) => pPulapki(p, krok, lista), symulacja: symulujPulapki, plik: blokiPulapek, podglad: podgladPulapek,
+    zdjecia: () => ({ telefony: false }), kluczUcznia: (stan, krok) => kluczPulapekTelefonu(stan, krok) };
+}
+if (typeof module !== "undefined") module.exports = { przykladowePytania, podgladPulapek };
+
+;
+/* Telefon w kroku „pulapki” (model: pulapki_model.js, TV i rejestr: typ_pulapki.js).
+   Wysyłanie: zdjęcie, podpis, odpowiedź (podpis prawdziwy albo pułapka) i wyjaśnienie; lista wysłanych zgłoszeń ze statusem z konsoli.
+   Szkic (zdjęcie i teksty) przetrwa przerysowanie ekranu. Zgłoszenie odesłane „do poprawy” zwalnia miejsce i daje się wczytać do szkicu.
+   Rozgrywka: podpis i dwa przyciski, głos idzie od razu i jest ostateczny; zespół autorów nie głosuje. */
+const SZKIC_PULAPKI = {};
+const KLUCZ_PUL = { ostatni: "", sluchacz: false };
+
+const szkicPulapki = (krokId) => (SZKIC_PULAPKI[krokId] = SZKIC_PULAPKI[krokId] || { plik: null, url: null, podpis: "", prawda: null, wyjasnienie: "" });
+const piszeNaTelefonie = () => typeof document !== "undefined" && Boolean(document.activeElement) && document.activeElement.matches("input, textarea");
+
+/* Część klucza widoku telefonu (uczen.js): statusy własnych zgłoszeń. W trakcie pisania zostaje stary klucz, żeby zatwierdzenie w konsoli
+   nie zabrało klawiatury; ekran odświeża się po wyjściu z pola. */
+function kluczPulapekTelefonu(stan, krok) {
+  if (!laczeZdjec() || piszeNaTelefonie()) return KLUCZ_PUL.ostatni;
+  const zg = stanZgloszen(stan, krok.id);
+  const zespol = typeof UCZEN !== "undefined" ? UCZEN.zespol || 0 : 0;
+  KLUCZ_PUL.ostatni = [zg.wysl[zespol] || 0, ...mojeZdjecia(krok.id).map((x) => (x.f ? statusZgloszenia(x.f, zg) : x.stan))].join(",");
+  return KLUCZ_PUL.ostatni;
+}
+
+function sluchajKoncaPisania() {
+  if (KLUCZ_PUL.sluchacz || typeof document === "undefined" || typeof rysujUcznia !== "function") return;
+  KLUCZ_PUL.sluchacz = true;
+  document.addEventListener("focusout", () => setTimeout(() => { if (!piszeNaTelefonie()) rysujUcznia(false); }, 150));
+}
+
+/* Treść własnego zgłoszenia (z zaszyfrowanego spisu): {podpis, prawda, wyjasnienie} albo null, gdy jeszcze się odszyfrowuje. */
+function mojeZgloszenie(u, x) {
+  if (!x.s) return null;
+  return zgloszenieZTresci(odszyfrowanyOpis(x.s, kontekstZdjecia(u.krok.id, u.zespol || 0, x.f)));
+}
+
+/* Wolne miejsca zespołu: limit minus zgłoszenia zespołu policzone przez konsolę (wszystkie telefony zespołu, bez odesłanych do poprawy),
+   a co najmniej minus własne zgłoszenia tego telefonu (konsola mogła jeszcze nie policzyć najnowszego). */
+function wolneMiejscaPulapek(u, zg) {
+  const moje = mojeZdjecia(u.krok.id).filter((x) => !STANY_BLEDU_ZDJECIA.includes(x.stan) && !(x.f && zg.popraw.has(x.f))).length;
+  return naZespolPulapek(u.krok) - Math.max(moje, zg.wysl[u.zespol || 0] || 0);
+}
+
+async function wyslijPulapke(u) {
+  const szkic = szkicPulapki(u.krok.id);
+  const lista = mojeZdjecia(u.krok.id);
+  /* Drugie stuknięcie „Wyślij” przed przerysowaniem ekranu, szkic bez kompletu albo pełny limit zespołu: nic nie wysyłamy. */
+  if (lista.some((x) => x.stan === "wysylanie") || !szkic.plik || !kompletneZgloszenie(szkic) || wolneMiejscaPulapek(u, stanZgloszen(u.stan, u.krok.id)) <= 0) return;
+  lista.splice(0, lista.length, ...lista.filter((x) => !STANY_BLEDU_ZDJECIA.includes(x.stan)));
+  const wpis = { stan: "wysylanie" };
+  lista.push(wpis);
+  odswiezWidokZdjec();
+  try {
+    const z = u.zespol || 0;
+    const zdjecie = await wyslijZdjecie(u.krok.id, szkic.plik, z);
+    const s = await zaszyfrujOpis(trescZgloszenia(szkic), kontekstZdjecia(u.krok.id, z, zdjecie.f));
+    Object.assign(wpis, zdjecie, { s, stan: "wyslane" });
+    zapiszMojeZdjecia(u.krok.id);
+    await opublikujSpis(u.krok.id, u.urz, z, lista.filter((x) => x.stan === "wyslane").map(({ f, n, s: tresc }) => ({ f, n, s: tresc })));
+    if (szkic.url) URL.revokeObjectURL(szkic.url);
+    Object.assign(szkic, { plik: null, url: null, podpis: "", prawda: null, wyjasnienie: "" });
+  } catch (blad) {
+    wpis.stan = stanPoBledzie(blad);
+    console.warn("Zgłoszenie nie wysłane", blad);
+  }
+  odswiezWidokZdjec();
+}
+
+/* Wybór „podpis prawdziwy / pułapka”: zmienia się w miejscu (bez przerysowania), razem z etykietą wyjaśnienia i przyciskiem Wyślij. */
+function wyborOdpowiedzi(szkic, poZmianie) {
+  const przyciski = [true, false].map((prawda) => {
+    const b = el("button", { type: "button", className: prawda ? "op-tak" : "op-nie" }, ikona(prawda ? "tak" : "nie", "ik op-znak"),
+      el("span", { textContent: t(prawda ? "pulPodpisPrawdziwy" : "pulPodpisPulapka") }));
+    b.addEventListener("click", () => { szkic.prawda = prawda; odswiez(); poZmianie(); });
+    return b;
+  });
+  function odswiez() {
+    przyciski.forEach((b, i) => b.setAttribute("aria-pressed", String(szkic.prawda === (i === 0))));
+  }
+  odswiez();
+  const grupa = el("div", { className: "pul-wybor", role: "group" }, ...przyciski);
+  grupa.setAttribute("aria-label", t("pulTenPodpis"));
+  return grupa;
+}
+
+function poleSzkicu(id, etykieta, maks, szkic, pole, poZmianie) {
+  const wejscie = el("textarea", { id, maxLength: maks, rows: 3, value: szkic[pole] });
+  wejscie.addEventListener("input", () => { szkic[pole] = wejscie.value; poZmianie(); });
+  const opis = el("label", { htmlFor: id, textContent: etykieta });
+  return { wezel: el("div", { className: "u-pole" }, opis, wejscie), opis };
+}
+
+function formularzPulapki(u) {
+  const szkic = szkicPulapki(u.krok.id);
+  const wybierz = el("label", { className: "k1-btn u-wybierz-zdj", textContent: t(szkic.plik ? "przZmienZdjecie" : "pulWybierzZdjecie"),
+    htmlFor: poleZdjecTelefonu(`pul-${u.krok.id}`, false, (pliki) => {
+      if (!pliki[0]) return;
+      if (szkic.url) URL.revokeObjectURL(szkic.url);
+      Object.assign(szkic, { plik: pliki[0], url: URL.createObjectURL(pliki[0]) });
+      odswiezWidokZdjec();
+    }) });
+  const wyslij = przyciskWyslij(() => { wyslij.disabled = true; wyslijPulapke(u); }, false);
+  const etykietaWyjasnienia = () => t(szkic.prawda === true ? "pulSkadPrawda" : "pulCoNieprawda");
+  const poZmianie = () => {
+    wyslij.disabled = !(szkic.plik && kompletneZgloszenie(szkic));
+    wyjasnienie.opis.textContent = etykietaWyjasnienia();
+  };
+  const podpis = poleSzkicu("pul-podpis", t("pulPodpis"), PUL_MAKS_PODPISU, szkic, "podpis", poZmianie);
+  const wyjasnienie = poleSzkicu("pul-wyjasnienie", etykietaWyjasnienia(), PUL_MAKS_WYJASNIENIA, szkic, "wyjasnienie", poZmianie);
+  poZmianie();
+  return [szkic.url ? el("img", { className: "u-obraz", src: szkic.url, alt: t("przWybrane") }) : null, wybierz, podpis.wezel,
+    el("p", { className: "u-info", textContent: t("pulTenPodpis") }), wyborOdpowiedzi(szkic, poZmianie), wyjasnienie.wezel, wyslij];
+}
+
+function statusPulapki(x, zg) {
+  if (x.stan === "wysylanie") return t("zdjWysylanie");
+  if (x.stan === "blad") return t("zdjBlad");
+  if (x.stan === "format") return t("zdjFormat");
+  return t({ ok: "pulStatusOk", popraw: "pulStatusPopraw", czeka: "pulStatusCzeka" }[statusZgloszenia(x.f, zg)]);
+}
+
+/* Odesłane zgłoszenie wraca do szkicu: teksty od razu, zdjęcie z podglądu w pamięci telefonu (po odświeżeniu strony trzeba je wybrać jeszcze raz). */
+function wczytajDoSzkicu(krokId, moje, adresZdjecia) {
+  const szkic = szkicPulapki(krokId);
+  Object.assign(szkic, moje);
+  odswiezWidokZdjec();
+  if (!adresZdjecia || szkic.plik) return;
+  fetch(adresZdjecia).then((r) => r.blob()).then((plik) => {
+    Object.assign(szkic, { plik, url: URL.createObjectURL(plik) });
+    odswiezWidokZdjec();
+  }).catch((blad) => console.warn("Zdjęcie odesłanego zgłoszenia trzeba wybrać jeszcze raz", blad));
+}
+
+/* Wiersz wysłanego zgłoszenia; przy odesłanym przycisk „Popraw”. */
+function wierszZgloszenia(u, x, i, zg) {
+  const o = x.f ? ZDJ.odebrane.get(x.f) : null;
+  const moje = x.f ? mojeZgloszenie(u, x) : null;
+  const doPoprawy = Boolean(x.f) && zg.popraw.has(x.f);
+  const popraw = doPoprawy && moje ? el("button", { type: "button", className: "k1-btn", textContent: t("pulPopraw") }) : null;
+  if (popraw) popraw.addEventListener("click", () => wczytajDoSzkicu(u.krok.id, moje, o && o.url));
+  return el("li", { className: doPoprawy ? "pul-popraw" : "" }, o && o.url ? el("img", { src: o.url, alt: t("zdjecieNumer", i + 1) }) : el("span", { className: "u-moje-brak" }),
+    el("div", {}, moje ? el("b", { textContent: t("pulCytat", moje.podpis) }) : null, el("span", { textContent: statusPulapki(x, zg) }), popraw));
+}
+
+function uWysylaniaPulapek(u) {
+  sluchajKoncaPisania();
+  const glowa = [el("h2", { className: "u-pyt", textContent: tx(u.krok.pytanie) }), el("p", { className: "u-info", textContent: t("pulZasada") })];
+  /* Podgląd (bez sesji): sam formularz, żeby było widać, co wypełnia zespół. */
+  if (!laczeZdjec()) return uRama(u, ...glowa, ...formularzPulapki(u), el("p", { className: "u-info", textContent: t("pulPrywatnosc") }));
+  const przeszkoda = przeszkodaZdjec();
+  if (przeszkoda) return uRama(u, ...glowa, komunikatPrzeszkody(przeszkoda));
+  const zg = stanZgloszen(u.stan, u.krok.id);
+  const lista = mojeZdjecia(u.krok.id);
+  const wolne = wolneMiejscaPulapek(u, zg);
+  const wysylka = lista.some((x) => x.stan === "wysylanie");
+  const spis = lista.length ? el("ol", { className: "u-moje-zdj pul-moje" }, ...lista.map((x, i) => wierszZgloszenia(u, x, i, zg))) : null;
+  const formularz = wysylka ? [] : wolne > 0 ? formularzPulapki(u) : [potwierdzenie(t("pulKomplet", naZespolPulapek(u.krok)))];
+  return uRama(u, ...glowa, ...formularz, wolne > 0 && !wysylka ? el("p", { className: "u-info", textContent: t("pulZostalo", wolne) }) : null,
+    spis ? el("h3", { className: "pul-naglowek", textContent: t("pulWyslaneNaglowek") }) : null, spis, el("p", { className: "u-info", textContent: t("pulPrywatnosc") }));
+}
+
+/* --- rozgrywka --- */
+
+function przyciskiPulapki(u, gra, mojGlos, otwarte) {
+  const pseudo = opcjePulapek();
+  return el("div", { className: "u-glos" }, ...pseudo.opcje.map((o, i) => {
+    const b = el("button", { type: "button", className: klasaOpcji(o), disabled: !otwarte }, znakOpcji(o, i), el("span", { textContent: tx(o.tekst) }));
+    b.setAttribute("aria-pressed", String(mojGlos === i));
+    if (otwarte) b.addEventListener("click", () => u.wyslij({ ...(u.moja || {}), g: { ...((u.moja && u.moja.g) || {}), [gra.id]: { o: i, c: Date.now() } } }));
+    return b;
+  }));
+}
+
+function odslonaPulapkiTel(u, gra, pyt, mojGlos, autor) {
+  const poprawna = pyt.prawda ? PUL_PRAWDA : PUL_PULAPKA;
+  const wynik = autor ? t("pulWaszePytanie") : mojGlos === null ? t("brakGlosu") : t(mojGlos === poprawna ? "pulTrafiles" : "pulNieTrafiles");
+  return [opcjeOdslony(opcjePulapek(poprawna), "u-odsl", mojGlos), el("p", { className: "u-info", textContent: wynik }),
+    el("div", { className: "u-karta" }, el("h3", { textContent: t("pulPoCzymPoznac") }), el("p", { textContent: pyt.wyjasnienie })),
+    gra.z > 0 ? el("p", { className: "u-info", textContent: t("pulAutorzy", nazwaZespolu(u.zajecia, gra.z)) }) : null];
+}
+
+function uPytaniaPulapki(u) {
+  const gra = stanGry(u.stan, u.krok.id);
+  const pyt = pytanieNaEkranie(u.krok, gra);
+  if (!pyt) return uRama(u, el("h2", { className: "u-pyt", textContent: t("pulTelZaChwile") }), naEkranie(t("pulPatrzNaEkran")));
+  if (pyt.brakKlucza) return uRama(u, komunikatPrzeszkody(przeszkodaZdjec()));
+  const autor = gra.z > 0 && u.zespol === gra.z;
+  const glos = u.moja && u.moja.g ? u.moja.g[gra.id] : null;
+  const mojGlos = glos && [PUL_PRAWDA, PUL_PULAPKA].includes(glos.o) ? glos.o : null;
+  const podpis = el("h2", { className: "u-pyt pul-podpis", textContent: t("pulCytat", pyt.podpis) });
+  if (gra.etap === "odslona" && pyt.prawda !== null) return uRama(u, podpis, ...odslonaPulapkiTel(u, gra, pyt, mojGlos, autor));
+  const otwarte = !gra.zamkniete && !autor && mojGlos === null;
+  const status = autor ? t("pulWaszeNaEkranie") : gra.zamkniete ? t("glosZamkniete") : mojGlos === null ? t("pulGlosuj") : t("glosZapisany");
+  return uRama(u, el("p", { className: "u-info", textContent: t("pulPatrzNaEkran") }), podpis, autor ? null : przyciskiPulapki(u, gra, mojGlos, otwarte), potwierdzenie(status));
+}
+
+function uPulapki(u) {
+  if (u.faza === "wysylanie") return uWysylaniaPulapek(u);
+  if (u.faza !== "wyniki") return uPytaniaPulapki(u);
+  return uRama(u, el("h2", { textContent: t("pulRanking") }), u.zespol ? el("p", { className: "u-info", textContent: t("grasz", nazwaZespolu(u.zajecia, u.zespol)) }) : null,
+    naEkranie(t("rankingNaEkranie")));
+}
+
+;
+/* Konsola prowadzącego w kroku „pulapki” (model: pulapki_model.js, zapis pytań: pulapki_magazyn.js, okna: pulapki_okno.js, pliki: pulapki_eksport.js).
+   Wysyłanie: zgłoszenia zespołów z miniaturą, podpisem, odpowiedzią i wyjaśnieniem; „Zatwierdź” (zgłoszenie wchodzi do quizu), „Popraw tekst”
+   (prowadzący poprawia i zatwierdza), „Do poprawy” (wraca do zespołu). Do tego pytanie dodane ręcznie ze zdjęcia z dysku.
+   Rozgrywka: jeden główny przycisk prowadzi pytanie przez głosowanie, wyniki i odsłonę. Quiz do pobrania jest pod spodem w każdej fazie. */
+const POKAZ_PULAPKI = { nr: 0 };
+
+const maMagazynPulapek = () => typeof PUL !== "undefined" && typeof sesja !== "undefined";
+const poBledziePulapek = (blad) => { console.warn("Operacja na quizie nie udała się", blad); alert(t("pulBladZapisu")); };
+const znacznikOdpowiedzi = (prawda) => el("b", { className: `pul-znacznik ${prawda ? "op-tak" : "op-nie"}`, textContent: t(prawda ? "pulPrawda" : "pulPulapka") });
+
+function trescKarty(zajecia, z, tresc) {
+  return [el("b", { textContent: z > 0 ? nazwaZespolu(zajecia, z) : t("pulDodaneRecznie") }),
+    el("p", { className: "pul-tekst", textContent: t("pulCytat", tresc.podpis) }), znacznikOdpowiedzi(tresc.prawda),
+    el("p", { textContent: tresc.wyjasnienie })];
+}
+
+/* Zatwierdzenie z okna „Popraw tekst”: gdy zgłoszenie jest już w quizie albo właśnie się zatwierdza, okno ma zostać z komunikatem. */
+async function zatwierdzZOkna(zgloszenie, tresc, adresZdjecia) {
+  if (!(await pulZatwierdz(zgloszenie, tresc, adresZdjecia))) throw new Error("Zgłoszenie jest już w quizie albo właśnie się zatwierdza");
+}
+
+/* Zgłoszenie czekające na decyzję. Bez kompletu tekstów albo bez zdjęcia nie da się go zatwierdzić. */
+function kartaZgloszenia(p, krok, x) {
+  const o = zdjecieOdebrane(krok.id, x.f, x.n, x.z);
+  const odszyfrowane = odszyfrowanyOpis(x.s, kontekstZdjecia(krok.id, x.z, x.f));
+  const tresc = zgloszenieZTresci(odszyfrowane);
+  const podglad = o.url ? el("img", { src: o.url, alt: t("zdjecieZTelefonu", x.z) })
+    : el("span", { className: "p-zdj-czeka", textContent: o.blad ? t("zdjNieDotarlo") : t("zdjWDrodzeIle", o.ile, o.n) });
+  const gotowe = Boolean(tresc && o.url);
+  const akcje = el("div", { className: "k1-akcje" },
+    przycisk(t("pulZatwierdz"), () => pulZatwierdz(x, tresc, o.url).catch(poBledziePulapek), "k1-btn pelny pul-zatwierdz", !gotowe),
+    przycisk(t("pulPoprawTekst"), () => oknoPulapki({ tytul: t("pulPoprawTekst"), tresc, zatwierdz: t("pulZatwierdzPoprawione"),
+      naZapis: (nowa) => zatwierdzZOkna(x, nowa, o.url) }), "k1-btn", !gotowe),
+    przycisk(t("doPoprawy"), () => pulDoPoprawy(x.f)));
+  const opis = tresc ? trescKarty(p.zajecia, x.z, tresc)
+    : [el("b", { textContent: nazwaZespolu(p.zajecia, x.z) }), el("p", { textContent: t(odszyfrowane === undefined ? "przOdszyfrowuje" : "pulNiepelne") })];
+  return el("li", {}, podglad, el("div", { className: "pul-opis" }, ...opis, akcje));
+}
+
+/* Po poprawce tekstu pytania, które jest na TV albo było już odsłonięte: stan sesji dostaje nowy podpis, odpowiedź i wyjaśnienie. */
+function odswiezPytanieWGrze(p, krok, pyt) {
+  const gra = stanGry(sesja.stan, krok.id);
+  if (gra.id === pyt.id) return pokazPytaniePulapki(p, krok, pyt, gra.etap);
+  if (gra.rozegrane[pyt.id]) p.akcje.dodatek(krok.id, { ...sesja.stan.dodatki[krok.id], rozegrane: { ...gra.rozegrane, [pyt.id]: { z: pyt.z, o: poprawnaPytania(pyt) } } });
+  return null;
+}
+
+function kartaPytania(p, krok, pyt, nr) {
+  const edycja = pyt.przyklad ? null : el("div", { className: "k1-akcje" },
+    przycisk(t("pulPoprawTekst"), () => oknoPulapki({ tytul: t("pulPoprawTekst"), tresc: pyt, zatwierdz: t("pulZapisz"),
+      naZapis: async (nowa) => { await pulPopraw(pyt.id, nowa); await odswiezPytanieWGrze(p, krok, pyt); } })),
+    przycisk(t("pulUsunZQuizu"), () => { if (confirm(t("pulUsunPytanie"))) pulUsun(pyt.id).catch(poBledziePulapek); }));
+  return el("li", { className: "w-quizie" }, el("img", { src: pyt.url, alt: t("pulZdjeciePytania", nr) }),
+    el("div", { className: "pul-opis" }, ...trescKarty(p.zajecia, pyt.z, pyt), edycja));
+}
+
+function pWysylaniaPulapek(p, krok, pytania) {
+  const n = liczbaZespolow(p.zajecia);
+  const zg = stanZgloszen(p.stan, krok.id);
+  const wQuizie = new Set(pytania.map((x) => x.f).filter(Boolean));
+  const wszystkie = maMagazynPulapek() ? zgloszeniaZeSpisow(spisyKroku(p.odp, krok.id), n) : [];
+  const czekajace = wszystkie.filter((x) => !wQuizie.has(x.f) && !zg.popraw.has(x.f));
+  const odeslane = wszystkie.filter((x) => zg.popraw.has(x.f));
+  /* Nowy spis telefonu zmienia licznik wysłanych zgłoszeń zespołu w jawnym stanie (limit na zespół); bez zmian nic nie idzie na łącze. */
+  if (maMagazynPulapek()) setTimeout(pulOpublikuj, 0);
+  const dodaj = maMagazynPulapek() ? przycisk(t("pulDodajRecznie"), () => oknoPulapki({ tytul: t("pulDodajRecznie"), zPlikiem: true, zatwierdz: t("pulDodajDoQuizu"),
+    naZapis: (nowa, plik) => pulDodajReczne(plik, nowa) })) : null;
+  const listaCzekajacych = el("ul", { className: "pul-karty" }, ...czekajace.map((x) => kartaZgloszenia(p, krok, x)));
+  listaCzekajacych.dataset.przewin = `pul-czeka-${krok.id}`;
+  const listaQuizu = el("ul", { className: "pul-karty" }, ...pytania.map((pyt, i) => kartaPytania(p, krok, pyt, i + 1)));
+  listaQuizu.dataset.przewin = `pul-quiz-${krok.id}`;
+  return [el("p", { className: "k1-meta", textContent: t("pulKonsolaOpis") }),
+    el("h3", { textContent: t("pulCzekaja", czekajace.length) }), czekajace.length ? listaCzekajacych : el("p", { className: "k1-meta", textContent: t("pulNicNieCzeka") }),
+    odeslane.length ? el("p", { className: "k1-meta" }, t("pulOdeslane", odeslane.length), " ",
+      ...odeslane.map((x) => przycisk(t("pulCofnijOdeslanie", nazwaZespolu(p.zajecia, x.z)), () => pulDoPoprawy(x.f, false)))) : null,
+    el("h3", { textContent: t("pulWQuizieZPulapkami", pytania.length, pytania.filter((x) => !x.prawda).length) }), dodaj, pytania.length ? listaQuizu : null];
+}
+
+/* --- rozgrywka --- */
+
+/* Pokazuje pytanie na TV w danym etapie. Podpis (i w odsłonie odpowiedź z wyjaśnieniem) idzie w stanie sesji zaszyfrowany kluczem zajęć.
+   Najpierw szyfrowanie, potem odczyt bieżącego stanu i zmiana w jednym kroku; liczy się tylko najnowsze kliknięcie, więc szybkie „Odsłoń”
+   i zaraz „Pomiń” nie zgubią pytań już odsłoniętych ani nie cofną TV do poprzedniego pytania. */
+async function pokazPytaniePulapki(p, krok, pyt, etap) {
+  const nr = (POKAZ_PULAPKI.nr += 1);
+  const kontekst = kontekstPytania(krok.id, pyt.id);
+  const szyfr = pyt.przyklad ? null : { p: await zaszyfrujOpis({ p: pyt.podpis }, kontekst), o: await zaszyfrujOpis({ o: poprawnaPytania(pyt), w: pyt.wyjasnienie }, kontekst) };
+  if (nr !== POKAZ_PULAPKI.nr) return;
+  const gra = stanGry(typeof sesja !== "undefined" && sesja.stan ? sesja.stan : p.stan, krok.id);
+  const odslona = etap === "odslona" || Boolean(gra.rozegrane[pyt.id]);
+  const rozegrane = odslona ? { ...gra.rozegrane, [pyt.id]: { z: pyt.z, o: poprawnaPytania(pyt) } } : gra.rozegrane;
+  const stan = { id: pyt.id, etap: odslona ? "odslona" : etap, z: pyt.z, rozegrane };
+  if (szyfr) {
+    ZDJ.ileOdeslanych.delete(pyt.id);
+    Object.assign(stan, { n: pyt.n, p: szyfr.p }, odslona ? { o: szyfr.o } : {});
+  }
+  p.akcje.dodatek(krok.id, stan);
+}
+
+function sterowaniePulapek(p, krok, pytania, gra) {
+  const i = pytania.findIndex((x) => x.id === gra.id);
+  const pokaz = (j, etap = "glos") => pokazPytaniePulapki(p, krok, pytania[j], etap).catch(poBledziePulapek);
+  const ruch = nastepnyRuch(gra);
+  const ostatnie = i >= pytania.length - 1;
+  const glowny = i < 0 ? przycisk(t("pulPierwsze"), () => pokaz(0), "k1-btn pelny pul-krok", !pytania.length)
+    : ruch === "nastepne" ? przycisk(t("pulNastepne"), () => pokaz(i + 1), "k1-btn pelny pul-krok", ostatnie)
+      : przycisk(t(ruch === "wyniki" ? "pulPokazWyniki" : "pulOdslon"), () => pokaz(i, ruch), "k1-btn pelny pul-krok");
+  return el("div", { className: "k1-akcje" }, przycisk(t("pulPoprzednie"), () => pokaz(i - 1), "k1-btn", i <= 0),
+    el("b", { className: "p-pokaz", textContent: i < 0 ? t("pulBezPytania") : t("pulPytanieZ", i + 1, pytania.length) }), glowny,
+    ruch !== "nastepne" && i >= 0 ? przycisk(t("pulPomin"), () => pokaz(i + 1), "k1-btn", ostatnie) : null);
+}
+
+function biezacePytaniePulapek(p, krok, lista, pyt, gra) {
+  const w = wynikPytania(lista, pyt.id, pyt.z, poprawnaPytania(pyt));
+  const pseudo = opcjePulapek(poprawnaPytania(pyt));
+  const wiersze = pseudo.opcje.map((o, j) => {
+    const wiersz = wierszWyniku(tx(o.tekst), `${w.liczby[j]} · ${w.procenty[j]}%`);
+    if (j === pseudo.poprawna) wiersz.firstChild.append(" ", el("b", { className: "p-tag", textContent: t("poprawnaTag") }));
+    wiersz.className = j === pseudo.poprawna ? "p-poprawna" : gra.etap === "odslona" ? "przygas" : "";
+    return wiersz;
+  });
+  return [el("div", { className: "pul-biezace" }, el("img", { src: pyt.url, alt: t("pulZdjecie") }),
+    el("div", { className: "pul-opis" }, ...trescKarty(p.zajecia, pyt.z, pyt))), el("ul", { className: "p-wyniki" }, ...wiersze, wierszWyniku(t("razem"), String(w.razem)))];
+}
+
+function pGryPulapek(p, krok, lista, pytania) {
+  const gra = stanGry(p.stan, krok.id);
+  const pyt = pytania.find((x) => x.id === gra.id);
+  const kolejka = el("ol", { className: "pul-kolejka" }, ...pytania.map((x, i) => el("li", { className: x.id === gra.id ? "akt" : gra.rozegrane[x.id] ? "zrob" : "" },
+    el("span", { textContent: `${i + 1}. ${x.podpis}` }), gra.rozegrane[x.id] ? el("small", { textContent: t("pulRozegrane") }) : null,
+    przycisk(t("pulNaTv"), () => pokazPytaniePulapki(p, krok, x, "glos").catch(poBledziePulapek), "k1-btn", x.id === gra.id))));
+  kolejka.dataset.przewin = `pul-kolejka-${krok.id}`;
+  return [sterowaniePulapek(p, krok, pytania, gra), ...(pyt ? biezacePytaniePulapek(p, krok, lista, pyt, gra) : []),
+    pytania.length ? kolejka : el("p", { className: "k1-meta", textContent: t("pulBrakPytan") })];
+}
+
+function pWynikowPulapek(p, krok, lista) {
+  const gra = stanGry(p.stan, krok.id);
+  return [el("ul", { className: "p-wyniki" }, ...punktyPulapek(lista, gra.rozegrane, liczbaZespolow(p.zajecia))
+    .map((r) => wierszWyniku(`${r.miejsce}. ${nazwaZespolu(p.zajecia, r.zespol)}`, `${t("pkt", r.punkty)} · ${t("pulPunktySklad", r.trafne, r.zmylone)}`)))];
+}
+
+/* --- quiz na tym urządzeniu --- */
+
+/* Pytania z wcześniejszej sesji tych zajęć: prowadzący decyduje, zanim cokolwiek z nich trafi na TV albo do pliku quizu. */
+function pStarychPulapek() {
+  if (!maMagazynPulapek() || !PUL.stare.length) return null;
+  const ile = PUL.stare.length;
+  return el("section", { className: "pul-stare komunikat" }, el("p", { textContent: t("pulStareOpis", ile) }),
+    el("div", { className: "k1-akcje" }, przycisk(t("pulStareDolacz"), () => pulDolaczStare().catch(poBledziePulapek), "k1-btn pelny pul-stare-dolacz"),
+      przycisk(t("pulStareUsun"), () => { if (confirm(t("pulStareUsunPytanie", ile))) pulUsunStare().catch(poBledziePulapek); })));
+}
+
+function pEksportPulapek(p, krok, pytania) {
+  if (!maMagazynPulapek()) return null;
+  const pobierz = (rodzaj) => pobierzQuizPulapek(krok, pytania, p.zajecia, rodzaj).catch(poBledziePulapek);
+  const doUsuniecia = PUL.pytania.length + PUL.stare.length;
+  return el("section", { className: "pul-eksport" }, el("h3", { textContent: t("pulQuizNaglowek") }),
+    el("p", { className: "k1-meta", textContent: t("pulQuizOpis", pytania.length, pytania.filter((x) => !x.prawda).length) }),
+    PUL.bezPamieci ? el("p", { className: "komunikat", textContent: t("pulBezPamieci") }) : null,
+    el("div", { className: "k1-akcje" }, przycisk(t("pulPobierzQuiz"), () => pobierz("quiz"), "k1-btn pelny pul-pobierz-quiz", !pytania.length),
+      przycisk(t("pulPobierzDruk"), () => pobierz("druk"), "k1-btn pul-pobierz-druk", !pytania.length),
+      przycisk(t("pulUsunQuiz"), () => { if (confirm(t("pulUsunQuizPytanie", doUsuniecia))) pulUsunWszystkie().catch(poBledziePulapek); }, "k1-btn", !doUsuniecia)));
+}
+
+function pPulapki(p, krok, lista) {
+  if (maMagazynPulapek()) {
+    pulStart(p, krok);
+    /* Do końca wczytywania nie pokazujemy zgłoszeń: zatwierdzone wyglądałyby na czekające. */
+    if (!PUL.gotowy) return [el("p", { className: "k1-meta", textContent: t("pulWczytuje") })];
+  }
+  const pytania = pytaniaKroku(krok);
+  const czesc = p.stan.faza === "wysylanie" ? pWysylaniaPulapek(p, krok, pytania)
+    : p.stan.faza === "wyniki" ? pWynikowPulapek(p, krok, lista) : pGryPulapek(p, krok, lista, pytania);
+  return [pStarychPulapek(), ...czesc, pEksportPulapek(p, krok, pytania)];
+}
 
 ;
 /*! qrcode-generator 1.4.4 (npm), plik qrcode.js bez zmian.
